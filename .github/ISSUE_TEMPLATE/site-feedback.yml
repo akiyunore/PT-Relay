@@ -1,0 +1,79 @@
+name: 站点适配反馈
+description: 提交由 PT Relay 扩展导出的脱敏站点结构诊断包（请勿粘贴凭据、原始网页或真实种子）
+title: "[站点反馈] "
+labels:
+  - site-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 提交前必读（隐私与公开边界）
+        - **公开仓库中的 Issue 与附件可被任何人访问**，自动脱敏不能保证完全匿名。
+        - **严禁提交**：账号密码、Cookie、`Authorization`、passkey、下载地址、媒体服务密钥、原始完整网页 HTML 或真实 `.torrent` 种子文件。
+        - 请先在扩展反馈页逐文件预览并下载 `PT-Relay-Report.zip`，确认安全后手动拖拽到本页上传。
+
+  - type: input
+    id: site
+    attributes:
+      label: 站点代号或匿名别名
+      description: 填写扩展摘要中显示的站点代号（需自行确认可公开）或匿名别名（如 `site-1`）。请勿粘贴含账号参数的完整链接。
+      placeholder: "site-1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 问题类型
+      options:
+        - 本站适配 / 改版 (site)
+        - 未知新站 (unknown)
+        - 来源提取 (source)
+        - 目标填写 (target)
+        - 跨站映射 (mapping)
+        - 搜索查重 (search)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 影响方向
+      options:
+        - 目标站填写 (target)
+        - 来源站提取 (source)
+        - 来源与目标双页 (both)
+        - 搜索结果页 (search)
+        - 仅单页 / 未知 (none)
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 扩展版本、浏览器与驱动信息
+      description: 可直接复制扩展生成摘要中的版本、浏览器族、驱动名和主要错误码（如 `option_missing` / `write_mismatch` / `selector_missing`）。
+      placeholder: "v1.3.0 / chrome / core-nexus / option_missing"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 预期与实际摘要（以及附件）
+      description: 粘贴扩展生成的枚举摘要，并将本地核对后的 `PT-Relay-Report.zip` 手动拖拽至此处上传。如需补充人工观察，仅描述字段与选项现象，不要粘贴私密内容。
+      placeholder: |
+        - resolution | status=option_missing | input=2160p | mapped=3 | actual=null | expected=5
+        （在此手动拖入 PT-Relay-Report.zip）
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 隐私与附件核对确认
+      options:
+        - label: 我已本地逐文件复核 PT-Relay-Report.zip，确认不含 Cookie、passkey、真实种子、私密链接或原始网页内容。
+          required: true
+        - label: 我了解公开 Issue 与附件对所有人可见，并已手动上传诊断包（扩展不会自动上传或提交）。
+          required: true
