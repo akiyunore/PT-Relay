@@ -21,30 +21,21 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: scenario
     attributes:
       label: 问题类型
-      options:
-        - 本站适配 / 改版 (site)
-        - 未知新站 (unknown)
-        - 来源提取 (source)
-        - 目标填写 (target)
-        - 跨站映射 (mapping)
-        - 搜索查重 (search)
+      description: 本站适配、未知新站、来源提取、目标填写、跨站映射或搜索查重。
+      placeholder: 目标填写 (target)
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: direction
     attributes:
       label: 影响方向
-      options:
-        - 目标站填写 (target)
-        - 来源站提取 (source)
-        - 来源与目标双页 (both)
-        - 搜索结果页 (search)
-        - 仅单页 / 未知 (none)
+      description: 目标站填写、来源站提取、来源与目标双页、搜索结果页或未知。
+      placeholder: 目标站填写 (target)
     validations:
       required: true
 
