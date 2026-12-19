@@ -1,0 +1,81 @@
+# 新安装：保存为 compose.yaml，先修改 MEDIA_ROOT，再运行 docker compose up -d。
+# 默认使用 Docker Hub 的 Linux amd64 镜像。使用本地构建时可在 .env 设置 MEDIA_IMAGE。
+x-image: &media-image "${MEDIA_IMAGE:-akiyunore/pt-relay-media:2.0.0}"
+
+services:
+  # 只为首次密码文件准备目录权限。仅修改这个目录本身，不递归操作，不挂载媒体目录。
+  prepare:
+    image: *media-image
+    user: "0:0"
+    entrypoint: ["chown", "1000:1000", "/bootstrap"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./credentials:/bootstrap
+
+  # 挂错卷或清空状态卷后，遇到遗留密码文件就停止启动，避免主服务不断重启。
+  # 先用 docker compose logs check-admin 查看恢复说明。不要直接删除旧密码文件。
+  check-admin:
+    image: *media-image
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    command: ["node", "/app/server.mjs", "--check-bootstrap"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MEDIA_BOOTSTRAP_DIR: /bootstrap
+    volumes:
+      - state:/state:ro
+      - ./credentials:/bootstrap:ro
+
+  media:
+    image: *media-image
+    depends_on:
+      check-admin:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1536m
+    pids_limit: 80
+    cpus: 2
+    environment:
+      # 多台设备接入同一扩展时，请为每台设备设置不同的 ID。
+      MEDIA_ID: "${MEDIA_ID:-media-01}"
+      # 默认只允许本机访问。NAS 示例：在 .env 同时设置下面三项：
+      # MEDIA_BIND=192.168.1.10
+      # MEDIA_ORIGIN=http://192.168.1.10:8795
+      # MEDIA_ALLOW_LAN_HTTP=true
+      # 仅限可信内网。使用 HTTPS 反代时填实际 https://域名，保留 false。
+      MEDIA_ORIGIN: "${MEDIA_ORIGIN:-http://127.0.0.1:8795}"
+      MEDIA_ALLOW_LAN_HTTP: "${MEDIA_ALLOW_LAN_HTTP:-false}"
+      MEDIA_BOOTSTRAP_DIR: /bootstrap
+    ports:
+      # 改宿主端口时，把 MEDIA_ORIGIN 中的端口一同改掉，右侧容器端口保持 8795。
+      - "${MEDIA_BIND:-127.0.0.1}:8795:8795"
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    volumes:
+      # 保存管理员摘要、下载器、令牌和报告。升级时保留此卷，不使用 down -v。
+      - state:/state
+      # 首次启动后查看同目录的 credentials/initial-admin.txt：第一行用户名，第二行密码。
+      # 在「服务配置 → 管理员账号」保存后自动删除该文件。不要共享此目录。
+      - ./credentials:/bootstrap
+      - type: bind
+        # 必改：将 /srv/downloads 换成宿主机实际下载目录，也可以在 .env 设置 MEDIA_ROOT。
+        source: "${MEDIA_ROOT:-/srv/downloads}"
+        # 服务配置中填写容器路径 /downloads；下载器路径不同时设置对应目录。
+        target: /downloads
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  state:
