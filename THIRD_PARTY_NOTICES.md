@@ -14,7 +14,7 @@ PT Relay drew on [mirrorb/minfo](https://github.com/mirrorb/minfo) ([reference r
 ## EasyUpload
 
 - Repository: https://github.com/xheiop/easy-upload
-- Snapshot: `198ad8a873f77fbeb87eb5eaf3abeb293a23d517` (7.0.18)
+- Snapshot: `751e1b88eb5b02e428c1b99fe4c254c243ead594` (7.1.4)
 - Copyright (c) 2021 Rick Lee
 - License: MIT, reproduced in `vendor/easy-upload/LICENSE`.
 - Modifications: native extension entry point, isolated-world adapter execution, privileged request broker, local task storage, private-metadata cleaning, restricted page bridge, full site selection, and unconditional TangPT export prohibition. Existing source is bundled locally, never fetched at runtime.
@@ -22,7 +22,7 @@ PT Relay drew on [mirrorb/minfo](https://github.com/mirrorb/minfo) ([reference r
 ## Auto-Feed
 
 - Repository: https://github.com/tomorrow505/auto_feed_js
-- Snapshot: `a760348a9f8c9d7379b2b6d4e14f6b35e4afcd68` (2.1.1.5)
+- Snapshot: `e46fa1859e31742933b0d6e69b3541f164a91827` (2.1.1.7)
 - Author: tomorrow505; contributors acknowledged in `vendor/auto-feed/auto_feed.user.js`.
 - License: GPL-3.0, reproduced in `LICENSE`.
 - Modifications: build-time extraction of resource parsing and upload-form branches; original tools, UI, remote download clients, update mechanisms and automatic torrent downloads are not executed. Replaced cross-page URL serialization with tab-bound local tasks. Legacy file attachment is replaced by the extension cleaner. TangPT cannot export through this engine.

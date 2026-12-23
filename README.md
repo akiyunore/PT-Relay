@@ -6,9 +6,13 @@ PT Relay 是一个 Chrome 和 Edge 扩展。打开种子详情页，选好目标
 
 [让 AI 帮我部署](#写给-ai)
 
+## 2.1.0 更新
+
+新增 ColaPT 双向转种与 PTGTK 转入，改进三页反馈和预填提示。ColaPT 转出时优先使用手选种子，否则通过站点的直链按钮自动获取。**临时个人直链会复制到剪贴板，请勿分享。** 发布前请核对资源分类和音频编码。
+
 ## 第一次使用
 
-1. 下载 `pt-relay-2.0.0.zip`，解压到一个以后不会移动的目录。安装扩展不需要 Docker 或用户脚本。
+1. 下载 `pt-relay-2.1.0.zip`，解压到一个以后不会移动的目录。安装扩展不需要 Docker 或用户脚本。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，启用开发者模式，点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的目录。
 3. 在「站点管理」里勾选常用站点，点击「授权已选站点」。新安装时没有预选站点。刷新已经打开的详情页，如果同一站点还运行着其他转种脚本，建议先停用，避免重复填表。
 
@@ -24,7 +28,7 @@ PT Relay 是一个 Chrome 和 Edge 扩展。打开种子详情页，选好目标
 
 ## 已适配站点
 
-[完整表格](SITES.md)共 190 个条目，包含独立候选区和查询入口。转出、转入、搜索分别接入了 177、162、185 项。下表举例说明各站可用的功能，实际以站点页面和账号权限为准。
+[完整表格](SITES.md)共 192 个条目，包含独立候选区和查询入口。转出、转入、搜索分别接入了 178、164、187 项。下表举例说明各站可用的功能，实际以站点页面和账号权限为准。
 
 | 站点 | 转出 | 转入 | 搜索 |
 | :--- | :---: | :---: | :---: |
@@ -41,7 +45,7 @@ PT Relay 是一个 Chrome 和 Edge 扩展。打开种子详情页，选好目标
 
 需要辅种检测、MediaInfo、BDInfo 或视频截图时，再安装媒体服务。服务可以连接多个 qBittorrent 5.x 和 Transmission 4.x 实例，读取任务和挂载的文件，不会替你启动或停止做种。
 
-Compose 指定的 Docker Hub 镜像为 [akiyunore/pt-relay-media:2.0.0](https://hub.docker.com/r/akiyunore/pt-relay-media)（Linux amd64）。其他架构请先确认兼容性。如果镜像暂时无法拉取，下载本次发布的 `pt-relay-2.0.0-source.zip`，在 `media-service` 目录执行 `docker build -t pt-relay-media:local .`，再在部署目录的 `.env` 中设置 `MEDIA_IMAGE=pt-relay-media:local`。
+Compose 指定的 Docker Hub 镜像为 [akiyunore/pt-relay-media:2.1.0](https://hub.docker.com/r/akiyunore/pt-relay-media)（Linux amd64）。其他架构请先确认兼容性。如果镜像暂时无法拉取，下载本次发布的 `pt-relay-2.1.0-source.zip`，在 `media-service` 目录执行 `docker build -t pt-relay-media:local .`，再在部署目录的 `.env` 中设置 `MEDIA_IMAGE=pt-relay-media:local`。
 
 ### 先改下载目录
 
@@ -61,7 +65,7 @@ MEDIA_ALLOW_LAN_HTTP=true
 ```yaml
 # 新安装：保存为 compose.yaml，先修改 MEDIA_ROOT，再运行 docker compose up -d。
 # 默认使用 Docker Hub 的 Linux amd64 镜像。使用本地构建时可在 .env 设置 MEDIA_IMAGE。
-x-image: &media-image "${MEDIA_IMAGE:-akiyunore/pt-relay-media:2.0.0}"
+x-image: &media-image "${MEDIA_IMAGE:-akiyunore/pt-relay-media:2.1.0}"
 
 services:
   # 只为首次密码文件准备目录权限。仅修改这个目录本身，不递归操作，不挂载媒体目录。
@@ -223,4 +227,4 @@ PT Relay 的站点适配沿用了 Rick Lee 的 [EasyUpload 7.0.18](https://githu
 
 媒体服务调用 [MediaInfo](https://mediaarea.net/MediaInfo)、[go-bdinfo](https://github.com/autobrr/go-bdinfo) 和 [FFmpeg](https://ffmpeg.org/) 生成技术报告或截图。
 
-PT Relay 采用 [GPL-3.0-only](LICENSE)。上游版本、修改范围和第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。对应源码随版本提供，下载时请选择 `pt-relay-2.0.0-source.zip`。
+PT Relay 采用 [GPL-3.0-only](LICENSE)。上游版本、修改范围和第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。对应源码随版本提供，下载时请选择 `pt-relay-2.1.0-source.zip`。

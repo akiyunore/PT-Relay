@@ -1,6 +1,6 @@
 # 新安装：保存为 compose.yaml，先修改 MEDIA_ROOT，再运行 docker compose up -d。
 # 默认使用 Docker Hub 的 Linux amd64 镜像。使用本地构建时可在 .env 设置 MEDIA_IMAGE。
-x-image: &media-image "${MEDIA_IMAGE:-akiyunore/pt-relay-media:2.0.0}"
+x-image: &media-image "${MEDIA_IMAGE:-akiyunore/pt-relay-media:2.1.0}"
 
 services:
   # 只为首次密码文件准备目录权限。仅修改这个目录本身，不递归操作，不挂载媒体目录。
